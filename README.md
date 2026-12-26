@@ -196,3 +196,7 @@ Universitas Gunadarma
 
 Dibuat sebagai project aplikasi pendataan alat musik berbasis Java.
 """
+
+path = Path("/mnt/data/README.md")
+path.write_text(readme, encoding="utf-8")
+print(f"README berhasil dibuat: {path}")
