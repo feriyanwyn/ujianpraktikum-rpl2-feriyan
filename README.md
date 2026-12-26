@@ -183,9 +183,10 @@ Dependensi utama project dikelola melalui file `pom.xml`, meliputi:
 - Tabel database dikelola melalui konfigurasi Hibernate.
 - Konfigurasi koneksi database pada project ini menggunakan pengaturan lokal. Sesuaikan sebelum digunakan di perangkat lain.
 
-## Author
+## Author & Contributors
 
-**Feriyan Eka Nanda**
+- **Feriyan Eka Nanda** ([@feriyanwyn](https://github.com/feriyanwyn)) — *Author*
+- **Kimi Sholihudin Sha Jahan Bashori** ([@iiiikimii](https://github.com/iiiikimii)) — *Contributor (UI/UX Redesign & Documentation)*
 
 Mahasiswa Teknik Informatika  
 Universitas Gunadarma
