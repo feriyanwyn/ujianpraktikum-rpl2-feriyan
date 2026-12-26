@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build files
+dist/
+build/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE and editor
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# AI Agent
+.antigravity/
+.agents/
+.agent/
+.mcp/
