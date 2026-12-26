@@ -24,7 +24,6 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import java.awt.geom.Path2D;
 import javax.swing.BorderFactory;
-import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
@@ -35,6 +34,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
@@ -599,31 +599,7 @@ public class ViewAlatMusik extends JFrame {
                 }
             });
 
-            setRenderer(new DefaultListCellRenderer() {
-                @Override
-                public Component getListCellRendererComponent(JList<?> list, Object value,
-                        int index, boolean isSelected, boolean cellHasFocus) {
-                    JLabel lbl = (JLabel) super.getListCellRendererComponent(
-                            list, value, index, isSelected, cellHasFocus);
-                    lbl.setFont(FONT_INPUT);
-                    if (index == -1) {
-                        lbl.setOpaque(false);
-                        lbl.setForeground(TEKS_UTAMA);
-                        lbl.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 4));
-                    } else {
-                        lbl.setOpaque(true);
-                        lbl.setBorder(BorderFactory.createEmptyBorder(8, 14, 8, 14));
-                        if (isSelected) {
-                            lbl.setBackground(BARIS_PILIH);
-                            lbl.setForeground(TEKS_PILIH);
-                        } else {
-                            lbl.setBackground(Color.WHITE);
-                            lbl.setForeground(TEKS_UTAMA);
-                        }
-                    }
-                    return lbl;
-                }
-            });
+            setRenderer(new ComboItemRenderer<>());
         }
 
         @Override
@@ -634,7 +610,45 @@ public class ViewAlatMusik extends JFrame {
     }
 
     /**
-     * UI JComboBox bersih tanpa border ganda Metal/Windows dan dengan ikon chevron modern.
+     * Renderer item JComboBox berbasis JLabel murni agar teks pilihan selalu tampak jelas
+     * baik di dalam kotak utama maupun saat daftar dropdown dibuka.
+     */
+    private static class ComboItemRenderer<E> extends JLabel implements ListCellRenderer<E> {
+
+        ComboItemRenderer() {
+            setFont(FONT_INPUT);
+        }
+
+        @Override
+        public Component getListCellRendererComponent(JList<? extends E> list, E value,
+                int index, boolean isSelected, boolean cellHasFocus) {
+            setText(value == null ? "" : value.toString());
+            setFont(FONT_INPUT);
+
+            if (index == -1) {
+                // Tampilan nilai terpilih di dalam kotak ComboBox yang tertutup
+                setOpaque(false);
+                setForeground(TEKS_UTAMA);
+                setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 4));
+            } else {
+                // Tampilan daftar pilihan saat dropdown dibuka
+                setOpaque(true);
+                setBorder(BorderFactory.createEmptyBorder(8, 14, 8, 14));
+                if (isSelected) {
+                    setBackground(BARIS_PILIH);
+                    setForeground(TEKS_PILIH);
+                } else {
+                    setBackground(Color.WHITE);
+                    setForeground(TEKS_UTAMA);
+                }
+            }
+            return this;
+        }
+    }
+
+    /**
+     * UI JComboBox bersih tanpa border ganda Metal/Windows dan menjaga warna teks
+     * tetap gelap (tidak tertimpa selectionForeground putih saat fokus setelah memilih).
      */
     private static class ModernComboBoxUI extends BasicComboBoxUI {
 
@@ -671,8 +685,34 @@ public class ViewAlatMusik extends JFrame {
         }
 
         @Override
+        public void paintCurrentValue(Graphics g, Rectangle bounds, boolean hasFocus) {
+            ListCellRenderer<Object> renderer = comboBox.getRenderer();
+            Component c = renderer.getListCellRendererComponent(
+                    listBox, comboBox.getSelectedItem(), -1, false, false);
+            c.setFont(comboBox.getFont());
+            c.setForeground(comboBox.isEnabled() ? TEKS_UTAMA : TEKS_SEKUNDER);
+            c.setBackground(Color.WHITE);
+            if (c instanceof JComponent jc) {
+                jc.setOpaque(false);
+            }
+            boolean shouldValidate = c instanceof JPanel;
+            currentValuePane.paintComponent(
+                    g, c, comboBox, bounds.x, bounds.y, bounds.width, bounds.height, shouldValidate);
+        }
+
+        @Override
         protected ComboPopup createPopup() {
-            BasicComboPopup popup = new BasicComboPopup(comboBox);
+            BasicComboPopup popup = new BasicComboPopup(comboBox) {
+                @Override
+                protected void configureList() {
+                    super.configureList();
+                    list.setBackground(Color.WHITE);
+                    list.setForeground(TEKS_UTAMA);
+                    list.setSelectionBackground(BARIS_PILIH);
+                    list.setSelectionForeground(TEKS_PILIH);
+                    list.setFont(FONT_INPUT);
+                }
+            };
             popup.setBorder(BorderFactory.createLineBorder(GARIS_INPUT, 1));
             return popup;
         }
