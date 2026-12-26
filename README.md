@@ -193,4 +193,3 @@ Universitas Gunadarma
 ---
 
 Dibuat sebagai project aplikasi pendataan alat musik berbasis Java.
-"""
