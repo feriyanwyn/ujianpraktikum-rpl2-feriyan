@@ -43,6 +43,7 @@ public class ControllerAlatMusik {
         view.btnSimpan.addActionListener(e -> simpanAlat());
         view.btnUbah.addActionListener(e -> ubahAlat());
         view.btnHapus.addActionListener(e -> hapusAlat());
+        view.btnReset.addActionListener(e -> bersihkanForm());
 
         // Mengisi form otomatis saat baris tabel dipilih
         view.tblAlat.getSelectionModel().addListSelectionListener(e -> {
