@@ -1,6 +1,4 @@
-from pathlib import Path
-
-readme = """# Data Music Management
+## Data Music Management
 
 Aplikasi desktop berbasis Java untuk mengelola data alat musik. Aplikasi ini menyediakan fitur CRUD (Create, Read, Update, Delete) dengan antarmuka Java Swing serta menggunakan Hibernate untuk menghubungkan aplikasi ke database MySQL.
 
@@ -196,7 +194,3 @@ Universitas Gunadarma
 
 Dibuat sebagai project aplikasi pendataan alat musik berbasis Java.
 """
-
-path = Path("/mnt/data/README.md")
-path.write_text(readme, encoding="utf-8")
-print(f"README berhasil dibuat: {path}")
